@@ -1,4 +1,3 @@
-
 package uce.edu.ec.pa.grupo.u2.pedidos.domain.model;
 
 import jakarta.persistence.Entity;
@@ -14,15 +13,8 @@ import jakarta.persistence.SequenceGenerator;
 public class Venta {
 
     @Id
-    @SequenceGenerator(
-        name = "venta_seq",
-        sequenceName = "venta_seq_db",
-        allocationSize = 1
-    )
-    @GeneratedValue(
-        strategy = GenerationType.SEQUENCE,
-        generator = "venta_seq"
-    )
+    @SequenceGenerator(name = "venta_seq", sequenceName = "venta_seq_db", allocationSize = 1)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "venta_seq")
     @Column(name = "ven_id")
     private Integer id;
 
@@ -78,5 +70,14 @@ public class Venta {
 
     public void setEstado(String estado) {
         this.estado = estado;
+    }
+
+    @Override
+    public String toString() {
+        return "Venta [id=" + id +
+                ", fecha=" + fecha +
+                ", total=" + total +
+                ", metodoPago=" + metodoPago +
+                ", estado=" + estado + "]";
     }
 }

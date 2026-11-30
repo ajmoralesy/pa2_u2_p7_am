@@ -1,5 +1,6 @@
 package uce.edu.ec.pa.grupo.u2.pedidos.application;
 
+import java.util.List;
 import java.util.Optional;
 
 import jakarta.enterprise.context.ApplicationScoped;
@@ -23,8 +24,20 @@ public class PedidoService {
         return this.pedidoRepository.read(id);
     }
 
+    public List<Pedido> buscarTodos() {
+        return this.pedidoRepository.readAll();
+    }
+
     public Optional<Pedido> buscarPorNumero(String numero) {
         return this.pedidoRepository.readByNumber(numero);
+    }
+
+    public Optional<Pedido> buscarPorNumeroNative(String numero) {
+        return this.pedidoRepository.readByNumberNative(numero);
+    }
+
+    public List<Pedido> buscarTodosNative() {
+        return this.pedidoRepository.readAllNative();
     }
 
     public void actualizar(Pedido pedido) {

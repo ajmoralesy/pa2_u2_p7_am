@@ -1,5 +1,6 @@
 package uce.edu.ec.pa.grupo.u2;
 
+import java.util.List;
 import java.util.Optional;
 
 import io.quarkus.runtime.Quarkus;
@@ -30,7 +31,7 @@ public class Main implements QuarkusApplication {
             System.out.println("Pedido no encontrado");
         }
 
-        //READ By Number
+        // READ By Number
 
         Optional<Pedido> pedidoByNumber = this.pedidoService.buscarPorNumero("PED-0001");
         if (pedidoByNumber.isPresent()) {
@@ -38,7 +39,23 @@ public class Main implements QuarkusApplication {
         } else {
             System.out.println("Pedido no encontrado por número");
         }
+        // Buscar todos con JPQL
+        System.out.println("=== READ ALL ===");
+        this.pedidoService.buscarTodos()
+                .forEach(System.out::println);
 
+        // READ By Number Native
+        System.out.println("=== BUSCAR POR NUMERO NATIVE ===");
+        Optional<Pedido> pedidoNative = this.pedidoService.buscarPorNumeroNative("001");
+        pedidoNative.ifPresentOrElse(
+                System.out::println,
+                () -> System.out.println("Pedido no encontrado"));
+
+        // Buscar todos con SQL nativo
+        System.out.println("=== TODOS LOS PEDIDOS NATIVE ===");
+        List<Pedido> pedidosNative = this.pedidoService.buscarTodosNative();
+        pedidosNative.forEach(System.out::println);
+        
         return 0;
     }
 }

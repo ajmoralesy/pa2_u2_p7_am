@@ -1,4 +1,3 @@
-
 package uce.edu.ec.pa.grupo.u2.pedidos.domain.model;
 
 import jakarta.persistence.Entity;
@@ -78,5 +77,14 @@ public class Factura {
 
     public void setEstado(String estado) {
         this.estado = estado;
+    }
+
+    @Override
+    public String toString() {
+        return "Factura [id=" + id +
+                ", numeroFactura=" + numeroFactura +
+                ", fechaEmision=" + fechaEmision +
+                ", total=" + total +
+                ", estado=" + estado + "]";
     }
 }

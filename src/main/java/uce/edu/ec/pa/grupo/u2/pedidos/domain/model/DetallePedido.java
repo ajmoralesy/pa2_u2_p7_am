@@ -13,15 +13,8 @@ import jakarta.persistence.SequenceGenerator;
 public class DetallePedido {
 
     @Id
-    @SequenceGenerator(
-        name = "detalle_pedido_seq",
-        sequenceName = "detalle_pedido_seq_db",
-        allocationSize = 1
-    )
-    @GeneratedValue(
-        strategy = GenerationType.SEQUENCE,
-        generator = "detalle_pedido_seq"
-    )
+    @SequenceGenerator(name = "detalle_pedido_seq", sequenceName = "detalle_pedido_seq_db", allocationSize = 1)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "detalle_pedido_seq")
     @Column(name = "det_id")
     private Integer id;
 
@@ -77,5 +70,14 @@ public class DetallePedido {
 
     public void setDescripcion(String descripcion) {
         this.descripcion = descripcion;
+    }
+
+    @Override
+    public String toString() {
+        return "DetallePedido [id=" + id +
+                ", cantidad=" + cantidad +
+                ", precioUnitario=" + precioUnitario +
+                ", subtotal=" + subtotal +
+                ", descripcion=" + descripcion + "]";
     }
 }
