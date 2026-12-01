@@ -1,21 +1,25 @@
 package uce.edu.ec.pa.grupo.u2;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
 
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
 import jakarta.inject.Inject;
+
+import uce.edu.ec.pa.grupo.u2.pedidos.application.PedidoService;
 import uce.edu.ec.pa.grupo.u2.pedidos.application.ClienteService;
 import uce.edu.ec.pa.grupo.u2.pedidos.application.DetallePedidoService;
+import uce.edu.ec.pa.grupo.u2.pedidos.application.EnvioService;
 import uce.edu.ec.pa.grupo.u2.pedidos.application.FacturaService;
-import uce.edu.ec.pa.grupo.u2.pedidos.application.PedidoService;
 import uce.edu.ec.pa.grupo.u2.pedidos.application.VentaService;
+
+import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.Pedido;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.Cliente;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.DetallePedido;
+import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.Envio;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.Factura;
-import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.Pedido;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.Venta;
 
 @QuarkusMain
@@ -35,6 +39,8 @@ public class Main implements QuarkusApplication {
 
     @Inject
     private VentaService ventaService;
+    @Inject
+    private EnvioService envioService;
 
     public static void main(String[] args) {
         Quarkus.run(Main.class, args);
@@ -42,180 +48,151 @@ public class Main implements QuarkusApplication {
 
     @Override
     public int run(String... args) throws Exception {
+
+        // =====================================
+        // PEDIDO
+        // =====================================
+
+        // Read by number
+        System.out.println("\n--- PEDIDO POR NUMERO ---");
+
+        Optional<Pedido> pedido = this.pedidoService.readByNumber("PED-001");
+
+        if (pedido.isPresent()) {
+            System.out.println(pedido.get());
+        } else {
+            System.out.println("Pedido no encontrado");
+        }
+
+        // Read all
+        System.out.println("\n--- TODOS LOS PEDIDOS ---");
+
+        List<Pedido> pedidos = this.pedidoService.readAll();
+
+        for (Pedido p : pedidos) {
+            System.out.println(p);
+        }
+
+        // =====================================
+        // CLIENTE
+        // =====================================
+
+        // Read by name
+        System.out.println("\n--- CLIENTE POR NOMBRE ---");
+
+        Optional<Cliente> cliente = this.clienteService.readByName("Juan");
+
+        if (cliente.isPresent()) {
+            System.out.println(cliente.get());
+        } else {
+            System.out.println("Cliente no encontrado");
+        }
+
+        // Read all
+        System.out.println("\n--- TODOS LOS CLIENTES ---");
+
+        List<Cliente> clientes = this.clienteService.readAll();
+
+        for (Cliente c : clientes) {
+            System.out.println(c);
+        }
+
+        // =====================================
+        // DETALLE PEDIDO
+        // =====================================
+
+        // Read by description
+        System.out.println("\n--- DETALLE POR DESCRIPCION ---");
+
+        Optional<DetallePedido> detallePedido = this.detallePedidoService.readByDescription("Computadora");
+
+        if (detallePedido.isPresent()) {
+            System.out.println(detallePedido.get());
+        } else {
+            System.out.println("Detalle de pedido no encontrado");
+        }
+
+        // Read all
+        System.out.println("\n--- TODOS LOS DETALLES ---");
+
+        List<DetallePedido> detalles = this.detallePedidoService.readAll();
+
+        for (DetallePedido d : detalles) {
+            System.out.println(d);
+        }
+
+        // =====================================
+        // FACTURA
+        // =====================================
+
+        // Read by number
+        System.out.println("\n--- FACTURA POR NUMERO ---");
+
+        Optional<Factura> factura = this.facturaService.readByNumber("FAC-001");
+
+        if (factura.isPresent()) {
+            System.out.println(factura.get());
+        } else {
+            System.out.println("Factura no encontrada");
+        }
+
+        // Read all
+        System.out.println("\n--- TODAS LAS FACTURAS ---");
+
+        List<Factura> facturas = this.facturaService.readAll();
+
+        for (Factura f : facturas) {
+            System.out.println(f);
+        }
+
+        // =====================================
+        // VENTA
+        // =====================================
+
+        // Read by date
+        System.out.println("\n--- VENTA POR FECHA ---");
+
+        Optional<Venta> venta = this.ventaService.readByDate("2026-11-30");
+
+        if (venta.isPresent()) {
+            System.out.println(venta.get());
+        } else {
+            System.out.println("Venta no encontrada");
+        }
+
+        // Read all
+        System.out.println("\n--- TODAS LAS VENTAS ---");
+
+        List<Venta> ventas = this.ventaService.readAll();
+
+        for (Venta v : ventas) {
+            System.out.println(v);
+        }
         // ========================================
-        // CRUD PEDIDO
-        // ========================================
-
-        System.out.println("\n========== PEDIDO ==========");
-
-        // CREATE
-        Pedido pedido = new Pedido();
-        pedido.setProducto("Computadora");
-        pedido.setPrecio(500.0);
-        pedido.setFecha(LocalDateTime.now());
-
-        this.pedidoService.guardar(pedido);
-        Integer idPedido = pedido.getId();
-
-        System.out.println("Pedido guardado: " + pedido);
-
-        // READ
-        Pedido pedido1 = this.pedidoService.buscarPorId(idPedido);
-        System.out.println("Pedido encontrado: " + pedido1);
-
-        // UPDATE
-        pedido.setPrecio(600.0);
-        this.pedidoService.actualizar(pedido);
-
-        Pedido pedido2 = this.pedidoService.buscarPorId(idPedido);
-        System.out.println("Pedido actualizado: " + pedido2);
-
-        // DELETE
-        // this.pedidoService.eliminar(idPedido);
-        // System.out.println("Pedido eliminado");
-
-        // ========================================
-        // CRUD CLIENTE
-        // ========================================
-
-        System.out.println("\n========== CLIENTE ==========");
-
-        // CREATE
-        Cliente cliente = new Cliente();
-        cliente.setNombre("Juan");
-        cliente.setApellido("Perez");
-        cliente.setCorreo("juan@gmail.com");
-        cliente.setTelefono("0991234567");
-
-        this.clienteService.guardar(cliente);
-        Integer idCliente = cliente.getId();
-
-        System.out.println("Cliente guardado: " + cliente);
-
-        // READ
-        Cliente cliente1 = this.clienteService.buscarPorId(idCliente);
-        System.out.println("Cliente encontrado: " + cliente1);
-
-        // UPDATE
-        cliente.setNombre("Carlos");
-        cliente.setCorreo("carlos@gmail.com");
-
-        this.clienteService.actualizar(cliente);
-
-        Cliente cliente2 = this.clienteService.buscarPorId(idCliente);
-        System.out.println("Cliente actualizado: " + cliente2);
-
-        // DELETE
-        // this.clienteService.eliminar(idCliente);
-        // System.out.println("Cliente eliminado");
-
-        // ========================================
-        // CRUD DETALLE PEDIDO
-        // ========================================
-
-        System.out.println("\n========== DETALLE PEDIDO ==========");
-
-        // CREATE
-        DetallePedido detallePedido = new DetallePedido();
-        detallePedido.setCantidad(2);
-        detallePedido.setPrecioUnitario(50.0);
-        detallePedido.setSubtotal(100.0);
-        detallePedido.setDescripcion("Teclados");
-
-        this.detallePedidoService.guardar(detallePedido);
-        Integer idDetalle = detallePedido.getId();
-
-        System.out.println("Detalle guardado: " + detallePedido);
-
-        // READ
-        DetallePedido detalle1 = this.detallePedidoService.buscarPorId(idDetalle);
-
-        System.out.println("Detalle encontrado: " + detalle1);
-
-        // UPDATE
-        detallePedido.setCantidad(4);
-        detallePedido.setSubtotal(200.0);
-
-        this.detallePedidoService.actualizar(detallePedido);
-
-        DetallePedido detalle2 = this.detallePedidoService.buscarPorId(idDetalle);
-
-        System.out.println("Detalle actualizado: " + detalle2);
-
-        // DELETE
-        // this.detallePedidoService.eliminar(idDetalle);
-        // System.out.println("Detalle eliminado");
-
-        // ========================================
-        // CRUD FACTURA
-        // ========================================
-
-        System.out.println("\n========== FACTURA ==========");
-
-        // CREATE
-        Factura factura = new Factura();
-        factura.setNumeroFactura("FAC-001");
-        factura.setFechaEmision(LocalDate.now().toString());
-        factura.setTotal(150.0);
-        factura.setEstado("PENDIENTE");
-
-        this.facturaService.guardar(factura);
-        Integer idFactura = factura.getId();
-
-        System.out.println("Factura guardada: " + factura);
-
-        // READ
-        Factura factura1 = this.facturaService.buscarPorId(idFactura);
-        System.out.println("Factura encontrada: " + factura1);
-
-        // UPDATE
-        factura.setTotal(200.0);
-        factura.setEstado("PAGADA");
-
-        this.facturaService.actualizar(factura);
-
-        Factura factura2 = this.facturaService.buscarPorId(idFactura);
-        System.out.println("Factura actualizada: " + factura2);
-
-        // DELETE
-        // this.facturaService.eliminar(idFactura);
-        // System.out.println("Factura eliminada");
-
-        // ========================================
-        // CRUD VENTA
+        // READ BY CODIGO 
         // ========================================
 
-        System.out.println("\n========== VENTA ==========");
+        System.out.println("\n===== BUSCAR POR CODIGO =====");
 
-        // CREATE
-        Venta venta = new Venta();
-        venta.setFecha(LocalDate.now().toString());
-        venta.setTotal(150.0);
-        venta.setMetodoPago("EFECTIVO");
-        venta.setEstado("PENDIENTE");
+        Optional<Envio> envio = this.envioService.buscarPorCodigo("ENV-001");
 
-        this.ventaService.guardar(venta);
-        Integer idVenta = venta.getId();
+        if (envio.isPresent()) {
+            System.out.println(envio.get());
+        } else {
+            System.out.println("Envio no encontrado");
+        }
 
-        System.out.println("Venta guardada: " + venta);
+        // ========================================
+        // READ ALL 
+        // ========================================
 
-        // READ
-        Venta venta1 = this.ventaService.buscarPorId(idVenta);
-        System.out.println("Venta encontrada: " + venta1);
+        System.out.println("\n===== TODOS LOS ENVIOS =====");
 
-        // UPDATE
-        venta.setTotal(250.0);
-        venta.setMetodoPago("TARJETA");
-        venta.setEstado("COMPLETADA");
+        List<Envio> envios = this.envioService.buscarTodos();
 
-        this.ventaService.actualizar(venta);
-
-        Venta venta2 = this.ventaService.buscarPorId(idVenta);
-        System.out.println("Venta actualizada: " + venta2);
-
-        // DELETE
-        // this.ventaService.eliminar(idVenta);
-        // System.out.println("Venta eliminada");
+        for (Envio e : envios) {
+            System.out.println(e);
+        }
 
         return 0;
     }

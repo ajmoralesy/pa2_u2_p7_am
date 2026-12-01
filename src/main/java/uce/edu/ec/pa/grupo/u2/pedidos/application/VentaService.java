@@ -1,5 +1,8 @@
 package uce.edu.ec.pa.grupo.u2.pedidos.application;
 
+import java.util.List;
+import java.util.Optional;
+
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
@@ -19,6 +22,16 @@ public class VentaService {
 
     public Venta buscarPorId(Integer id) {
         return this.ventaRepository.read(id);
+    }
+
+    // Read by date
+    public Optional<Venta> readByDate(String fecha) {
+        return this.ventaRepository.readByDate(fecha);
+    }
+
+    // Read all
+    public List<Venta> readAll() {
+        return this.ventaRepository.readAll();
     }
 
     public void actualizar(Venta venta) {

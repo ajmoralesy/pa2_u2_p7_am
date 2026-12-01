@@ -1,20 +1,28 @@
 package uce.edu.ec.pa.grupo.u2.pedidos.domain.repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.Pedido;
 
 public interface PedidoRepository {
 
-    //Created
+    // Created
     public void create(Pedido pedido);
 
-    //Read
+    // Read
     public Pedido read(Integer id);
-    
-    //Update
+
+    // Read by number
+    public Optional<Pedido> readByNumber(String numero);
+
+    // Read all
+    public List<Pedido> readAll();
+
+    // Update
     public void update(Pedido pedido);
 
-    //Delete
+    // Delete
     public void delete(Integer id);
-
 
 }

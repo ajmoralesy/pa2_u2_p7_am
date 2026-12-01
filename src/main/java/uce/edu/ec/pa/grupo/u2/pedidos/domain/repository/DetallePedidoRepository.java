@@ -1,5 +1,8 @@
 package uce.edu.ec.pa.grupo.u2.pedidos.domain.repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.DetallePedido;
 
 public interface DetallePedidoRepository {
@@ -9,6 +12,12 @@ public interface DetallePedidoRepository {
 
     // Read
     public DetallePedido read(Integer id);
+
+    // Read by description
+    public Optional<DetallePedido> readByDescription(String descripcion);
+
+    // Read all
+    public List<DetallePedido> readAll();
 
     // Update
     public void update(DetallePedido detallePedido);

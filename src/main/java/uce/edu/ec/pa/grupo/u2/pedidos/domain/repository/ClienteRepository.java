@@ -1,5 +1,9 @@
 package uce.edu.ec.pa.grupo.u2.pedidos.domain.repository;
 
+import java.util.List;
+
+import java.util.Optional;
+
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.Cliente;
 
 public interface ClienteRepository {
@@ -9,6 +13,12 @@ public interface ClienteRepository {
 
     // Read
     public Cliente read(Integer id);
+
+    // Read by name
+    public Optional<Cliente> readByName(String nombre);
+
+    // Read all
+    public List<Cliente> readAll();
 
     // Update
     public void update(Cliente cliente);

@@ -1,5 +1,8 @@
 package uce.edu.ec.pa.grupo.u2.pedidos.application;
 
+import java.util.List;
+import java.util.Optional;
+
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
@@ -19,6 +22,16 @@ public class DetallePedidoService {
 
     public DetallePedido buscarPorId(Integer id) {
         return this.detallePedidoRepository.read(id);
+    }
+
+    // Read by description
+    public Optional<DetallePedido> readByDescription(String descripcion) {
+        return this.detallePedidoRepository.readByDescription(descripcion);
+    }
+
+    // Read all
+    public List<DetallePedido> readAll() {
+        return this.detallePedidoRepository.readAll();
     }
 
     public void actualizar(DetallePedido detallePedido) {

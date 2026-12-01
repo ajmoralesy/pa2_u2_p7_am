@@ -1,8 +1,12 @@
 package uce.edu.ec.pa.grupo.u2.pedidos.infraestructure.persistence.repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.Cliente;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.repository.ClienteRepository;
 
@@ -34,5 +38,27 @@ public class ClienteRepositoryImpl implements ClienteRepository {
         if (cliente != null) {
             this.entityManager.remove(cliente);
         }
+    }
+
+    @Override
+      public Optional<Cliente> readByName(String nombre) {
+        TypedQuery<Cliente> query = this.entityManager.createQuery(
+                "SELECT c FROM Cliente c WHERE c.nombre = :nombreVariable",
+                Cliente.class);
+
+        query.setParameter("nombreVariable", nombre);
+        Cliente cliente = null;
+        List<Cliente> resultados = query.getResultList();
+        if (!resultados.isEmpty()) {
+            cliente = resultados.get(0);
+        }
+        return Optional.ofNullable(cliente);
+    }
+
+    @Override
+    public List<Cliente> readAll() {
+        TypedQuery<Cliente> query = this.entityManager.createQuery(
+                "SELECT c FROM Cliente c", Cliente.class);
+        return query.getResultList();
     }
 }

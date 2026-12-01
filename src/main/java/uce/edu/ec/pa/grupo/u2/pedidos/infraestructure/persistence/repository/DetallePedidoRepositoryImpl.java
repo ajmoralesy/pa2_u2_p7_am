@@ -1,8 +1,12 @@
 package uce.edu.ec.pa.grupo.u2.pedidos.infraestructure.persistence.repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.DetallePedido;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.repository.DetallePedidoRepository;
 
@@ -35,4 +39,34 @@ public class DetallePedidoRepositoryImpl implements DetallePedidoRepository {
             this.entityManager.remove(detallePedido);
         }
     }
+
+    @Override
+    public Optional<DetallePedido> readByDescription(String descripcion) {
+
+        TypedQuery<DetallePedido> query = this.entityManager.createQuery(
+                "SELECT d FROM DetallePedido d WHERE d.descripcion = :descripcionVariable",
+                DetallePedido.class);
+
+        query.setParameter("descripcionVariable", descripcion);
+
+        DetallePedido detallePedido = null;
+
+        List<DetallePedido> resultados = query.getResultList();
+
+        if (!resultados.isEmpty()) {
+            detallePedido = resultados.get(0);
+        }
+
+        return Optional.ofNullable(detallePedido);
+    }
+
+    @Override
+    public List<DetallePedido> readAll() {
+
+        TypedQuery<DetallePedido> query = this.entityManager.createQuery(
+                "SELECT d FROM DetallePedido d", DetallePedido.class);
+
+        return query.getResultList();
+    }
+
 }

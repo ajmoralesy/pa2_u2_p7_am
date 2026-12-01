@@ -58,6 +58,8 @@ public class Pedido {
     public void setProducto(String producto) {
         this.producto = producto;
     }
+    @Column(name = "pdd_numero")
+    private String numero;
 
     public Double getPrecio() {
         return precio;

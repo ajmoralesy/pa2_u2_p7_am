@@ -1,5 +1,8 @@
 package uce.edu.ec.pa.grupo.u2.pedidos.domain.repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.Venta;
 
 public interface VentaRepository {
@@ -9,6 +12,12 @@ public interface VentaRepository {
 
     // Read
     public Venta read(Integer id);
+
+    // Read by date
+    public Optional<Venta> readByDate(String fecha);
+
+    // Read all
+    public List<Venta> readAll();
 
     // Update
     public void update(Venta venta);

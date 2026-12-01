@@ -1,8 +1,12 @@
 package uce.edu.ec.pa.grupo.u2.pedidos.infraestructure.persistence.repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.Factura;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.repository.FacturaRepository;
 
@@ -34,5 +38,34 @@ public class FacturaRepositoryImpl implements FacturaRepository {
         if (factura != null) {
             this.entityManager.remove(factura);
         }
+    }
+
+    @Override
+    public Optional<Factura> readByNumber(String numeroFactura) {
+
+        TypedQuery<Factura> query = this.entityManager.createQuery(
+                "SELECT f FROM Factura f WHERE f.numeroFactura = :numeroVariable",
+                Factura.class);
+
+        query.setParameter("numeroVariable", numeroFactura);
+
+        Factura factura = null;
+
+        List<Factura> resultados = query.getResultList();
+
+        if (!resultados.isEmpty()) {
+            factura = resultados.get(0);
+        }
+
+        return Optional.ofNullable(factura);
+    }
+
+    @Override
+    public List<Factura> readAll() {
+
+        TypedQuery<Factura> query = this.entityManager.createQuery(
+                "SELECT f FROM Factura f", Factura.class);
+
+        return query.getResultList();
     }
 }
