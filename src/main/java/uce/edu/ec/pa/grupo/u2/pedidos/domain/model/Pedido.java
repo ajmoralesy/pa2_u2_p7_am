@@ -77,9 +77,15 @@ public class Pedido {
 
     @Override
     public String toString() {
-        return "Pedido [id=" + id +
-                ", producto=" + producto +
-                ", precio=" + precio +
-                ", fecha=" + fecha + "]";
+        return String.format("""
+                ====================================
+                        DATOS DEL PEDIDO
+                ====================================
+                ID              : %s
+                Producto        : %s
+                Precio          : $%s
+                Fecha           : %s
+                ====================================
+                """, id, producto, precio, fecha);
     }
 }

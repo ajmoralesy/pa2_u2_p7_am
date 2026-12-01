@@ -5,7 +5,7 @@ import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.Pedido;
 public interface PedidoRepository {
 
     //Created
-    public void created(Pedido pedido);
+    public void create(Pedido pedido);
 
     //Read
     public Pedido read(Integer id);

@@ -14,15 +14,8 @@ import jakarta.persistence.SequenceGenerator;
 public class Factura {
 
     @Id
-    @SequenceGenerator(
-        name = "factura_seq",
-        sequenceName = "factura_seq_db",
-        allocationSize = 1
-    )
-    @GeneratedValue(
-        strategy = GenerationType.SEQUENCE,
-        generator = "factura_seq"
-    )
+    @SequenceGenerator(name = "factura_seq", sequenceName = "factura_seq_db", allocationSize = 1)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "factura_seq")
     @Column(name = "fac_id")
     private Integer id;
 
@@ -79,4 +72,20 @@ public class Factura {
     public void setEstado(String estado) {
         this.estado = estado;
     }
+
+    @Override
+    public String toString() {
+        return String.format("""
+                ====================================
+                      DATOS DE LA FACTURA
+                ====================================
+                ID              : %s
+                Número factura  : %s
+                Fecha emisión   : %s
+                Total           : $%s
+                Estado          : %s
+                ====================================
+                """, id, numeroFactura, fechaEmision, total, estado);
+    }
+
 }
