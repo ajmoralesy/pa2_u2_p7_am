@@ -14,7 +14,7 @@ public class PedidoService {
     private PedidoRepository pedidoRepository;
 
     public void guardar(Pedido pedido) {
-        this.pedidoRepository.created(pedido);
+        this.pedidoRepository.create(pedido);
     }
 
     public Pedido buscarPorId(Integer id) {

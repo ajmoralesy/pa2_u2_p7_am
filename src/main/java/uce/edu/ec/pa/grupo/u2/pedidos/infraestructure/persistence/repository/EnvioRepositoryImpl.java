@@ -1,0 +1,41 @@
+package uce.edu.ec.pa.grupo.u2.pedidos.infraestructure.persistence.repository;
+
+import java.util.List;
+import java.util.Optional;
+
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
+
+import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.Envio;
+import uce.edu.ec.pa.grupo.u2.pedidos.domain.repository.EnvioRepository;
+
+@ApplicationScoped
+public class EnvioRepositoryImpl implements EnvioRepository {
+
+    @Inject
+    private EntityManager entityManager;
+
+    @Override
+    public void create(Envio envio) {
+        this.entityManager.persist(envio);
+    }
+
+    @Override
+    public Optional<Envio> read(Integer id) {
+        Envio envio = this.entityManager.find(Envio.class, id);
+        return Optional.ofNullable(envio);
+    }
+
+    @Override
+    public void update(Envio envio) {
+        this.entityManager.merge(envio);
+    }
+
+    @Override
+    public void delete(Integer id) {
+        Optional<Envio> envio = this.read(id);
+        envio.ifPresent(this.entityManager::remove);
+    }
+}

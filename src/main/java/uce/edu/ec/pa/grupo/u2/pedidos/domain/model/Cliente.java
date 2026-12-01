@@ -1,6 +1,5 @@
 package uce.edu.ec.pa.grupo.u2.pedidos.domain.model;
 
-
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import jakarta.persistence.Column;
@@ -14,15 +13,8 @@ import jakarta.persistence.SequenceGenerator;
 public class Cliente {
 
     @Id
-    @SequenceGenerator(
-        name = "cliente_seq",
-        sequenceName = "cliente_seq_db",
-        allocationSize = 1
-    )
-    @GeneratedValue(
-        strategy = GenerationType.SEQUENCE,
-        generator = "cliente_seq"
-    )
+    @SequenceGenerator(name = "cliente_seq", sequenceName = "cliente_seq_db", allocationSize = 1)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "cliente_seq")
     @Column(name = "cli_id")
     private Integer id;
 
@@ -78,5 +70,20 @@ public class Cliente {
 
     public void setTelefono(String telefono) {
         this.telefono = telefono;
+    }
+
+    @Override
+    public String toString() {
+        return String.format("""
+                ====================================
+                       DATOS DEL CLIENTE
+                ====================================
+                ID              : %s
+                Nombre          : %s
+                Apellido        : %s
+                Correo          : %s
+                Teléfono        : %s
+                ====================================
+                """, id, nombre, apellido, correo, telefono);
     }
 }

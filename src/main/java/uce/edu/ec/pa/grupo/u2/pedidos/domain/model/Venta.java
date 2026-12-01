@@ -14,15 +14,8 @@ import jakarta.persistence.SequenceGenerator;
 public class Venta {
 
     @Id
-    @SequenceGenerator(
-        name = "venta_seq",
-        sequenceName = "venta_seq_db",
-        allocationSize = 1
-    )
-    @GeneratedValue(
-        strategy = GenerationType.SEQUENCE,
-        generator = "venta_seq"
-    )
+    @SequenceGenerator(name = "venta_seq", sequenceName = "venta_seq_db", allocationSize = 1)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "venta_seq")
     @Column(name = "ven_id")
     private Integer id;
 
@@ -78,5 +71,20 @@ public class Venta {
 
     public void setEstado(String estado) {
         this.estado = estado;
+    }
+
+    @Override
+    public String toString() {
+        return String.format("""
+                ====================================
+                       DATOS DE LA VENTA
+                ====================================
+                ID              : %s
+                Fecha           : %s
+                Total           : $%s
+                Método de pago  : %s
+                Estado          : %s
+                ====================================
+                """, id, fecha, total, metodoPago, estado);
     }
 }

@@ -1,4 +1,4 @@
-package uce.edu.ec.pa.grupo.u2.pedidos.domain.infraestructure;
+package uce.edu.ec.pa.grupo.u2.pedidos.infraestructure.persistence.repository;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
@@ -13,7 +13,7 @@ public class PedidoRepositoryImpl implements PedidoRepository {
     private EntityManager entityManager;
 
     @Override
-    public void created(Pedido pedido) {
+    public void create(Pedido pedido) {
         this.entityManager.persist(pedido);
     }
 
