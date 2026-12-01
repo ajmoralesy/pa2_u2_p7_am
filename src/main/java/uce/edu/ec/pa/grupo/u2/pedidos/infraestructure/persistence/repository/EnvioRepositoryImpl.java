@@ -6,7 +6,9 @@ import java.util.Optional;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
+import jakarta.persistence.Query;
 
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.Envio;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.repository.EnvioRepository;
@@ -40,21 +42,46 @@ public class EnvioRepositoryImpl implements EnvioRepository {
     }
 
     @Override
-public Optional<Envio> readByCodigo(String codigo) {
-    TypedQuery<Envio> query = this.entityManager.createQuery(
-            "SELECT e FROM Envio e WHERE e.codigo = :codigoVariable",
-            Envio.class);
+    public Optional<Envio> readByCodigo(String codigo) {
+        TypedQuery<Envio> query = this.entityManager.createQuery(
+                "SELECT e FROM Envio e WHERE e.codigo = :codigoVariable",
+                Envio.class);
 
-    query.setParameter("codigoVariable", codigo);
+        query.setParameter("codigoVariable", codigo);
 
-    return query.getResultList().stream().findFirst();
-}
+        return query.getResultList().stream().findFirst();
+    }
 
     @Override
-public List<Envio> readAll() {
-    TypedQuery<Envio> query = this.entityManager.createQuery(
-            "SELECT e FROM Envio e", Envio.class);
+    public List<Envio> readAll() {
+        TypedQuery<Envio> query = this.entityManager.createQuery(
+                "SELECT e FROM Envio e", Envio.class);
 
-    return query.getResultList();
-}
+        return query.getResultList();
+    }
+
+    // Read by codigo con Native Query
+    @Override
+    public Optional<Envio> readByCodigoNative(String codigo) {
+
+        Query query = this.entityManager.createNativeQuery(
+                "SELECT * FROM envio WHERE env_codigo = :codigoVariable",
+                Envio.class);
+
+        query.setParameter("codigoVariable", codigo);
+
+        return query.getResultList().stream().findFirst();
+    }
+
+    // Read all con Native Query
+    @Override
+    public List<Envio> readAllNative() {
+
+        Query query = this.entityManager.createNativeQuery(
+                "SELECT * FROM envio",
+                Envio.class);
+
+        return query.getResultList();
+    }
+
 }

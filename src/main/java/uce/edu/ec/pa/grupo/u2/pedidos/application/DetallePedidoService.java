@@ -34,6 +34,16 @@ public class DetallePedidoService {
         return this.detallePedidoRepository.readAll();
     }
 
+    // Read by description con Native Query
+    public Optional<DetallePedido> readByDescriptionNative(String descripcion) {
+        return this.detallePedidoRepository.readByDescriptionNative(descripcion);
+    }
+
+    // Read all con Native Query
+    public List<DetallePedido> readAllNative() {
+        return this.detallePedidoRepository.readAllNative();
+    }
+
     public void actualizar(DetallePedido detallePedido) {
         this.detallePedidoRepository.update(detallePedido);
     }

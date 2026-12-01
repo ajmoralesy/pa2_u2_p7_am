@@ -33,6 +33,16 @@ public class EnvioService {
         return this.envioRepository.readByCodigo(codigo);
     }
 
+    // Read by codigo con Native Query
+    public Optional<Envio> readByCodigoNative(String codigo) {
+        return this.envioRepository.readByCodigoNative(codigo);
+    }
+
+    // Read all con Native Query
+    public List<Envio> readAllNative() {
+        return this.envioRepository.readAllNative();
+    }
+
     public void actualizar(Envio envio) {
         this.envioRepository.update(envio);
     }
@@ -40,5 +50,4 @@ public class EnvioService {
     public void eliminar(Integer id) {
         this.envioRepository.delete(id);
     }
-
 }

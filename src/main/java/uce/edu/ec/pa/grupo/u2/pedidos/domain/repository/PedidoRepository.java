@@ -19,6 +19,12 @@ public interface PedidoRepository {
     // Read all
     public List<Pedido> readAll();
 
+    // Read by number con native query
+    public Optional<Pedido> readByNumberNative(String numero);
+
+    // Read all con native query
+    public List<Pedido> readAllNative();
+
     // Update
     public void update(Pedido pedido);
 

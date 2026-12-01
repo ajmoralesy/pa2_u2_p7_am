@@ -10,15 +10,20 @@ public interface EnvioRepository {
     void create(Envio envio);
 
     Optional<Envio> read(Integer id);
-    
-    //Buscar por codigo
+
+    // Buscar por codigo
     Optional<Envio> readByCodigo(String codigo);
 
-    //Buscar todos
+    // Buscar todos
     List<Envio> readAll();
+
+    // Read by codigo con Native Query
+    Optional<Envio> readByCodigoNative(String codigo);
+
+    // Read all con Native Query
+    List<Envio> readAllNative();
 
     void update(Envio envio);
 
     void delete(Integer id);
-
-} 
+}

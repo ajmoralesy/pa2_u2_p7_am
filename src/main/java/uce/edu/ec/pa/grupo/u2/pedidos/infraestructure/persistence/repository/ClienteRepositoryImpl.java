@@ -7,6 +7,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.TypedQuery;
+import jakarta.persistence.Query;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.Cliente;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.repository.ClienteRepository;
 
@@ -41,7 +42,7 @@ public class ClienteRepositoryImpl implements ClienteRepository {
     }
 
     @Override
-      public Optional<Cliente> readByName(String nombre) {
+    public Optional<Cliente> readByName(String nombre) {
         TypedQuery<Cliente> query = this.entityManager.createQuery(
                 "SELECT c FROM Cliente c WHERE c.nombre = :nombreVariable",
                 Cliente.class);
@@ -60,5 +61,26 @@ public class ClienteRepositoryImpl implements ClienteRepository {
         TypedQuery<Cliente> query = this.entityManager.createQuery(
                 "SELECT c FROM Cliente c", Cliente.class);
         return query.getResultList();
+    }
+
+    // Read by name con Native Query
+    @Override
+    public Optional<Cliente> readByNameNative(String nombre) {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM cliente c WHERE c.cli_nombre = :nombre",
+                Cliente.class);
+
+        myQuery.setParameter("nombre", nombre);
+        Cliente cliente = (Cliente) myQuery.getSingleResultOrNull();
+        return Optional.ofNullable(cliente);
+    }
+
+    // Read all con Native Query
+    @Override
+    public List<Cliente> readAllNative() {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM cliente", Cliente.class);
+
+        return (List<Cliente>) myQuery.getResultList();
     }
 }

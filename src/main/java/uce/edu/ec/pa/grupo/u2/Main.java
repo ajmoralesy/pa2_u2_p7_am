@@ -48,152 +48,89 @@ public class Main implements QuarkusApplication {
 
     @Override
     public int run(String... args) throws Exception {
+        // ==================== PEDIDO ====================
 
-        // =====================================
-        // PEDIDO
-        // =====================================
+        // READ By Number Native
+        System.out.println("=== BUSCAR PEDIDO POR NUMERO NATIVE ===");
+        Optional<Pedido> pedidoNative = this.pedidoService.buscarPorNumeroNative("001");
+        pedidoNative.ifPresentOrElse(
+                System.out::println,
+                () -> System.out.println("Pedido no encontrado"));
 
-        // Read by number
-        System.out.println("\n--- PEDIDO POR NUMERO ---");
+        // Buscar todos con SQL nativo
+        System.out.println("=== TODOS LOS PEDIDOS NATIVE ===");
+        List<Pedido> pedidosNative = this.pedidoService.buscarTodosNative();
+        pedidosNative.forEach(System.out::println);
 
-        Optional<Pedido> pedido = this.pedidoService.readByNumber("PED-001");
+        // ==================== CLIENTE ====================
 
-        if (pedido.isPresent()) {
-            System.out.println(pedido.get());
-        } else {
-            System.out.println("Pedido no encontrado");
-        }
+        // READ By Name Native
+        System.out.println("=== BUSCAR CLIENTE POR NOMBRE NATIVE ===");
+        Optional<Cliente> clienteNative = this.clienteService.readByNameNative("Juan");
+        clienteNative.ifPresentOrElse(
+                System.out::println,
+                () -> System.out.println("Cliente no encontrado"));
 
-        // Read all
-        System.out.println("\n--- TODOS LOS PEDIDOS ---");
+        // Buscar todos con SQL nativo
+        System.out.println("=== TODOS LOS CLIENTES NATIVE ===");
+        List<Cliente> clientesNative = this.clienteService.readAllNative();
+        clientesNative.forEach(System.out::println);
 
-        List<Pedido> pedidos = this.pedidoService.readAll();
+        // ==================== DETALLE PEDIDO ====================
 
-        for (Pedido p : pedidos) {
-            System.out.println(p);
-        }
+        // READ By Description Native
+        System.out.println("=== BUSCAR DETALLE POR DESCRIPCION NATIVE ===");
+        Optional<DetallePedido> detalleNative = this.detallePedidoService.readByDescriptionNative("Computadora");
+        detalleNative.ifPresentOrElse(
+                System.out::println,
+                () -> System.out.println("Detalle de pedido no encontrado"));
 
-        // =====================================
-        // CLIENTE
-        // =====================================
+        // Buscar todos con SQL nativo
+        System.out.println("=== TODOS LOS DETALLES DE PEDIDO NATIVE ===");
+        List<DetallePedido> detallesNative = this.detallePedidoService.readAllNative();
+        detallesNative.forEach(System.out::println);
 
-        // Read by name
-        System.out.println("\n--- CLIENTE POR NOMBRE ---");
+        // ==================== ENVIO ====================
 
-        Optional<Cliente> cliente = this.clienteService.readByName("Juan");
+        // READ By Codigo Native
+        System.out.println("=== BUSCAR ENVIO POR CODIGO NATIVE ===");
+        Optional<Envio> envioNative = this.envioService.readByCodigoNative("ENV001");
+        envioNative.ifPresentOrElse(
+                System.out::println,
+                () -> System.out.println("Envio no encontrado"));
 
-        if (cliente.isPresent()) {
-            System.out.println(cliente.get());
-        } else {
-            System.out.println("Cliente no encontrado");
-        }
+        // Buscar todos con SQL nativo
+        System.out.println("=== TODOS LOS ENVIOS NATIVE ===");
+        List<Envio> enviosNative = this.envioService.readAllNative();
+        enviosNative.forEach(System.out::println);
 
-        // Read all
-        System.out.println("\n--- TODOS LOS CLIENTES ---");
+        // ==================== FACTURA ====================
 
-        List<Cliente> clientes = this.clienteService.readAll();
+        // READ By Number Native
+        System.out.println("=== BUSCAR FACTURA POR NUMERO NATIVE ===");
+        Optional<Factura> facturaNative = this.facturaService.readByNumberNative("FAC001");
+        facturaNative.ifPresentOrElse(
+                System.out::println,
+                () -> System.out.println("Factura no encontrada"));
 
-        for (Cliente c : clientes) {
-            System.out.println(c);
-        }
+        // Buscar todas con SQL nativo
+        System.out.println("=== TODAS LAS FACTURAS NATIVE ===");
+        List<Factura> facturasNative = this.facturaService.readAllNative();
+        facturasNative.forEach(System.out::println);
 
-        // =====================================
-        // DETALLE PEDIDO
-        // =====================================
+        // ==================== VENTA ====================
 
-        // Read by description
-        System.out.println("\n--- DETALLE POR DESCRIPCION ---");
+        // READ By Date Native
+        System.out.println("=== BUSCAR VENTA POR FECHA NATIVE ===");
+        Optional<Venta> ventaNative = this.ventaService.readByDateNative("2026-12-01");
+        ventaNative.ifPresentOrElse(
+                System.out::println,
+                () -> System.out.println("Venta no encontrada"));
 
-        Optional<DetallePedido> detallePedido = this.detallePedidoService.readByDescription("Computadora");
-
-        if (detallePedido.isPresent()) {
-            System.out.println(detallePedido.get());
-        } else {
-            System.out.println("Detalle de pedido no encontrado");
-        }
-
-        // Read all
-        System.out.println("\n--- TODOS LOS DETALLES ---");
-
-        List<DetallePedido> detalles = this.detallePedidoService.readAll();
-
-        for (DetallePedido d : detalles) {
-            System.out.println(d);
-        }
-
-        // =====================================
-        // FACTURA
-        // =====================================
-
-        // Read by number
-        System.out.println("\n--- FACTURA POR NUMERO ---");
-
-        Optional<Factura> factura = this.facturaService.readByNumber("FAC-001");
-
-        if (factura.isPresent()) {
-            System.out.println(factura.get());
-        } else {
-            System.out.println("Factura no encontrada");
-        }
-
-        // Read all
-        System.out.println("\n--- TODAS LAS FACTURAS ---");
-
-        List<Factura> facturas = this.facturaService.readAll();
-
-        for (Factura f : facturas) {
-            System.out.println(f);
-        }
-
-        // =====================================
-        // VENTA
-        // =====================================
-
-        // Read by date
-        System.out.println("\n--- VENTA POR FECHA ---");
-
-        Optional<Venta> venta = this.ventaService.readByDate("2026-11-30");
-
-        if (venta.isPresent()) {
-            System.out.println(venta.get());
-        } else {
-            System.out.println("Venta no encontrada");
-        }
-
-        // Read all
-        System.out.println("\n--- TODAS LAS VENTAS ---");
-
-        List<Venta> ventas = this.ventaService.readAll();
-
-        for (Venta v : ventas) {
-            System.out.println(v);
-        }
-        // ========================================
-        // READ BY CODIGO 
-        // ========================================
-
-        System.out.println("\n===== BUSCAR POR CODIGO =====");
-
-        Optional<Envio> envio = this.envioService.buscarPorCodigo("ENV-001");
-
-        if (envio.isPresent()) {
-            System.out.println(envio.get());
-        } else {
-            System.out.println("Envio no encontrado");
-        }
-
-        // ========================================
-        // READ ALL 
-        // ========================================
-
-        System.out.println("\n===== TODOS LOS ENVIOS =====");
-
-        List<Envio> envios = this.envioService.buscarTodos();
-
-        for (Envio e : envios) {
-            System.out.println(e);
-        }
-
+        // Buscar todas con SQL nativo
+        System.out.println("=== TODAS LAS VENTAS NATIVE ===");
+        List<Venta> ventasNative = this.ventaService.readAllNative();
+        ventasNative.forEach(System.out::println);
         return 0;
     }
 }

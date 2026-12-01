@@ -20,6 +20,12 @@ public interface ClienteRepository {
     // Read all
     public List<Cliente> readAll();
 
+    // Read by name con Native Query
+    public Optional<Cliente> readByNameNative(String nombre);
+
+    // Read all con Native Query
+    public List<Cliente> readAllNative();
+
     // Update
     public void update(Cliente cliente);
 

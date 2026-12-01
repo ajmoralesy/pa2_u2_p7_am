@@ -6,6 +6,7 @@ import java.util.Optional;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.DetallePedido;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.repository.DetallePedidoRepository;
@@ -67,6 +68,27 @@ public class DetallePedidoRepositoryImpl implements DetallePedidoRepository {
                 "SELECT d FROM DetallePedido d", DetallePedido.class);
 
         return query.getResultList();
+    }
+
+    // Read by description con Native Query
+    @Override
+    public Optional<DetallePedido> readByDescriptionNative(String descripcion) {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM detalle_pedido d WHERE d.det_descripcion = :descripcion",
+                DetallePedido.class);
+
+        myQuery.setParameter("descripcion", descripcion);
+        DetallePedido detallePedido = (DetallePedido) myQuery.getSingleResultOrNull();
+        return Optional.ofNullable(detallePedido);
+    }
+
+    // Read all con Native Query
+    @Override
+    public List<DetallePedido> readAllNative() {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM detalle_pedido", DetallePedido.class);
+
+        return (List<DetallePedido>) myQuery.getResultList();
     }
 
 }

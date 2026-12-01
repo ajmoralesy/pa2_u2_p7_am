@@ -6,6 +6,7 @@ import java.util.Optional;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.Venta;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.repository.VentaRepository;
@@ -65,6 +66,30 @@ public class VentaRepositoryImpl implements VentaRepository {
 
         TypedQuery<Venta> query = this.entityManager.createQuery(
                 "SELECT v FROM Venta v", Venta.class);
+
+        return query.getResultList();
+    }
+
+    // Read by date con Native Query
+    @Override
+    public Optional<Venta> readByDateNative(String fecha) {
+
+        Query query = this.entityManager.createNativeQuery(
+                "SELECT * FROM venta WHERE ven_fecha = :fechaVariable",
+                Venta.class);
+
+        query.setParameter("fechaVariable", fecha);
+
+        return query.getResultList().stream().findFirst();
+    }
+
+    // Read all con Native Query
+    @Override
+    public List<Venta> readAllNative() {
+
+        Query query = this.entityManager.createNativeQuery(
+                "SELECT * FROM venta",
+                Venta.class);
 
         return query.getResultList();
     }
