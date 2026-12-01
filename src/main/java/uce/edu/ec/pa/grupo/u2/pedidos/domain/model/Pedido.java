@@ -5,11 +5,17 @@ import java.time.LocalDateTime;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
 import jakarta.persistence.Column;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 
+@NamedQueries({
+        @NamedQuery(name = "Pedido.BuscarPorNumero", query = "SELECT p FROM Pedido p WHERE p.numero = :numero"),
+        @NamedQuery(name = "Pedido.BuscarPorProducto", query = "SELECT p FROM Pedido p WHERE p.producto = :producto")
+})
 @Entity
 @Table(name = "pedidos")
 public class Pedido {
@@ -50,7 +56,8 @@ public class Pedido {
         return "Pedido [id=" + id +
                 ", producto=" + producto +
                 ", precio=" + precio +
-                ", fecha=" + fecha + "]";
+                ", fecha=" + fecha +
+                ", numero=" + numero + "]";
     }
 
     // Getters y setters
@@ -85,8 +92,6 @@ public class Pedido {
     public void setFecha(LocalDateTime fecha) {
         this.fecha = fecha;
     }
-
-    
 
     public String getNumero() {
         return numero;

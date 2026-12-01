@@ -24,7 +24,12 @@ public interface PedidoRepository {
 
     //Read all con native query
     public List<Pedido> readAllNative();
-    
+
+    //Read by number con named query
+    public Optional<Pedido> readByNumberNamed(String numero);
+
+    //Read by product con named query
+    public Optional<Pedido> readByProductNamed(String producto);
     //Update
     public void update(Pedido pedido);
 

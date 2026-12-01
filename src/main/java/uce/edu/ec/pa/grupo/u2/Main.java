@@ -1,5 +1,6 @@
 package uce.edu.ec.pa.grupo.u2;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -23,39 +24,18 @@ public class Main implements QuarkusApplication {
     @Override
     public int run(String... args) throws Exception {
 
-        // READ (buscar)
-        Optional<Pedido> pedido = this.pedidoService.buscarPorId(100);
-        if (pedido.isPresent()) {
-            System.out.println("Pedido encontrado: " + pedido.get());
-        } else {
-            System.out.println("Pedido no encontrado");
-        }
-
-        // READ By Number
-
-        Optional<Pedido> pedidoByNumber = this.pedidoService.buscarPorNumero("PED-0001");
-        if (pedidoByNumber.isPresent()) {
-            System.out.println("Pedido encontrado por número: " + pedidoByNumber.get());
-        } else {
-            System.out.println("Pedido no encontrado por número");
-        }
-        // Buscar todos con JPQL
-        System.out.println("=== READ ALL ===");
-        this.pedidoService.buscarTodos()
-                .forEach(System.out::println);
-
-        // READ By Number Native
-        System.out.println("=== BUSCAR POR NUMERO NATIVE ===");
-        Optional<Pedido> pedidoNative = this.pedidoService.buscarPorNumeroNative("001");
-        pedidoNative.ifPresentOrElse(
+        Optional<Pedido> pedidoByNumberNamed = this.pedidoService.buscarPorNumeroNamed("001");
+        pedidoByNumberNamed.ifPresentOrElse(
                 System.out::println,
                 () -> System.out.println("Pedido no encontrado"));
+        ;
 
-        // Buscar todos con SQL nativo
-        System.out.println("=== TODOS LOS PEDIDOS NATIVE ===");
-        List<Pedido> pedidosNative = this.pedidoService.buscarTodosNative();
-        pedidosNative.forEach(System.out::println);
-        
+        Optional<Pedido> pedidoByProductNamed = this.pedidoService.buscarPorProductoNamed("Mouse");
+        pedidoByProductNamed.ifPresentOrElse(
+                System.out::println,
+                () -> System.out.println("Pedido no encontrado"));
+        ;
+
         return 0;
     }
 }
