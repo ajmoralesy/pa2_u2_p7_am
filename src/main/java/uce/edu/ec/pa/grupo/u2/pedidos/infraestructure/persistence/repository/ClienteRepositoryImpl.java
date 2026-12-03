@@ -83,4 +83,30 @@ public class ClienteRepositoryImpl implements ClienteRepository {
 
         return (List<Cliente>) myQuery.getResultList();
     }
+
+    // Read by name con Named Query
+    @Override
+    public Optional<Cliente> readByNameNamed(String nombre) {
+        TypedQuery<Cliente> miQuery = this.entityManager.createNamedQuery(
+                "Cliente.BuscarPorNombre", Cliente.class);
+
+        miQuery.setParameter("nombre", nombre);
+
+        Cliente cliente = null;
+
+        if (!miQuery.getResultList().isEmpty()) {
+            cliente = miQuery.getResultList().get(0);
+        }
+
+        return Optional.ofNullable(cliente);
+    }
+
+    // Read all con Named Query
+    @Override
+    public List<Cliente> readAllNamed() {
+        TypedQuery<Cliente> miQuery = this.entityManager.createNamedQuery(
+                "Cliente.BuscarTodos", Cliente.class);
+
+        return miQuery.getResultList();
+    }
 }

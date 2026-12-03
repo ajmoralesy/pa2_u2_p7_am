@@ -84,4 +84,30 @@ public class EnvioRepositoryImpl implements EnvioRepository {
         return query.getResultList();
     }
 
+    // Read by codigo con Named Query
+    @Override
+    public Optional<Envio> readByCodigoNamed(String codigo) {
+        TypedQuery<Envio> miQuery = this.entityManager.createNamedQuery(
+                "Envio.BuscarPorCodigo", Envio.class);
+
+        miQuery.setParameter("codigo", codigo);
+
+        Envio envio = null;
+
+        if (!miQuery.getResultList().isEmpty()) {
+            envio = miQuery.getResultList().get(0);
+        }
+
+        return Optional.ofNullable(envio);
+    }
+
+    // Read all con Named Query
+    @Override
+    public List<Envio> readAllNamed() {
+        TypedQuery<Envio> miQuery = this.entityManager.createNamedQuery(
+                "Envio.BuscarTodos", Envio.class);
+
+        return miQuery.getResultList();
+    }
+
 }

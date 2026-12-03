@@ -25,6 +25,12 @@ public interface DetallePedidoRepository {
     // Read all con Native Query
     public List<DetallePedido> readAllNative();
 
+    // Read by description con Named Query
+    public Optional<DetallePedido> readByDescriptionNamed(String descripcion);
+
+    // Read all con Named Query
+    public List<DetallePedido> readAllNamed();
+
     // Update
     public void update(DetallePedido detallePedido);
 

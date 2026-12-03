@@ -9,7 +9,13 @@ import jakarta.persistence.Column;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
 
+@NamedQueries({
+        @NamedQuery(name = "Pedido.BuscarPorNumero", query = "SELECT p FROM Pedido p WHERE p.numero = :numero"),
+        @NamedQuery(name = "Pedido.BuscarPorProducto", query = "SELECT p FROM Pedido p WHERE p.producto = :producto")
+})
 @Entity
 @Table(name = "pedidos")
 public class Pedido {
