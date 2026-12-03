@@ -29,6 +29,12 @@ public interface EnvioRepository {
     // Read all con Named Query
     public List<Envio> readAllNamed();
 
+    // Read by codigo con named native query
+    public Optional<Envio> readByCodigoNamedNative(String codigo);
+
+    // Read all con named native query
+    public List<Envio> readAllNamedNative();
+
     void update(Envio envio);
 
     void delete(Integer id);

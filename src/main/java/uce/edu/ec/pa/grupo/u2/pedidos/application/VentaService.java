@@ -54,6 +54,16 @@ public class VentaService {
         return this.ventaRepository.readAllNamed();
     }
 
+    // Read by date con named native query
+    public Optional<Venta> readByDateNamedNative(String fecha) {
+        return this.ventaRepository.readByDateNamedNative(fecha);
+    }
+
+    // Read all con named native query
+    public List<Venta> readAllNamedNative() {
+        return this.ventaRepository.readAllNamedNative();
+    }
+
     public void actualizar(Venta venta) {
         this.ventaRepository.update(venta);
     }

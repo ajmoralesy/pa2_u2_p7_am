@@ -5,6 +5,8 @@ import java.time.LocalDateTime;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedNativeQueries;
+import jakarta.persistence.NamedNativeQuery;
 import jakarta.persistence.Column;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.GeneratedValue;
@@ -16,6 +18,12 @@ import jakarta.persistence.NamedQuery;
         @NamedQuery(name = "Pedido.BuscarPorNumero", query = "SELECT p FROM Pedido p WHERE p.numero = :numero"),
         @NamedQuery(name = "Pedido.BuscarPorProducto", query = "SELECT p FROM Pedido p WHERE p.producto = :producto")
 })
+
+@NamedNativeQueries({
+        @NamedNativeQuery(name = "Pedido.BuscarPorNumeroNamedNative", query = "SELECT * FROM pedidos p WHERE p.pdd_numero = :numero", resultClass = Pedido.class),
+        @NamedNativeQuery(name = "Pedido.BuscarPorProductoNamedNative", query = "SELECT * FROM pedidos p WHERE p.pdd_producto = :producto", resultClass = Pedido.class)
+})
+
 @Entity
 @Table(name = "pedidos")
 public class Pedido {
@@ -64,6 +72,7 @@ public class Pedido {
     public void setProducto(String producto) {
         this.producto = producto;
     }
+
     @Column(name = "pdd_numero")
     private String numero;
 

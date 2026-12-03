@@ -54,6 +54,16 @@ public class FacturaService {
         return this.facturaRepository.readAllNamed();
     }
 
+    // Read by number con named native query
+    public Optional<Factura> readByNumberNamedNative(String numero) {
+        return this.facturaRepository.readByNumberNamedNative(numero);
+    }
+
+    // Read all con named native query
+    public List<Factura> readAllNamedNative() {
+        return this.facturaRepository.readAllNamedNative();
+    }
+
     public void actualizar(Factura factura) {
         this.facturaRepository.update(factura);
     }

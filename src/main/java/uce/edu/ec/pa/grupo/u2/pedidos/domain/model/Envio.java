@@ -4,12 +4,14 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 import jakarta.persistence.*;
-import jakarta.persistence.NamedQuery;
-import jakarta.persistence.NamedQueries;
 
 @NamedQueries({
         @NamedQuery(name = "Envio.BuscarPorCodigo", query = "SELECT e FROM Envio e WHERE e.codigo = :codigo"),
         @NamedQuery(name = "Envio.BuscarTodos", query = "SELECT e FROM Envio e")
+})
+@NamedNativeQueries({
+        @NamedNativeQuery(name = "Envio.BuscarPorCodigoNamedNative", query = "SELECT * FROM envio e WHERE e.env_codigo = :codigo", resultClass = Envio.class),
+        @NamedNativeQuery(name = "Envio.BuscarTodosNamedNative", query = "SELECT * FROM envio", resultClass = Envio.class)
 })
 @Entity
 @Table(name = "envio")

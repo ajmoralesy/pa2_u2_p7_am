@@ -54,6 +54,16 @@ public class ClienteService {
         return this.clienteRepository.readAllNamed();
     }
 
+    // Read by name con named native query
+    public Optional<Cliente> readByNameNamedNative(String nombre) {
+        return this.clienteRepository.readByNameNamedNative(nombre);
+    }
+
+    // Read all con named native query
+    public List<Cliente> readAllNamedNative() {
+        return this.clienteRepository.readAllNamedNative();
+    }
+
     public void actualizar(Cliente cliente) {
         this.clienteRepository.update(cliente);
     }

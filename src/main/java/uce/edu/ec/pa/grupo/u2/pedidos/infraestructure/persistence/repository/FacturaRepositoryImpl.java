@@ -119,4 +119,29 @@ public class FacturaRepositoryImpl implements FacturaRepository {
 
         return miQuery.getResultList();
     }
+
+    // Read by number con named native query
+    @Override
+    public Optional<Factura> readByNumberNamedNative(String numero) {
+        TypedQuery<Factura> myQuery = this.entityManager.createNamedQuery(
+                "Factura.BuscarPorNumeroNamedNative", Factura.class);
+
+        myQuery.setParameter("numero", numero);
+
+        Factura factura = null;
+        if (!myQuery.getResultList().isEmpty()) {
+            factura = myQuery.getResultList().get(0);
+        }
+
+        return Optional.ofNullable(factura);
+    }
+
+    // Read all con named native query
+    @Override
+    public List<Factura> readAllNamedNative() {
+        TypedQuery<Factura> myQuery = this.entityManager.createNamedQuery(
+                "Factura.BuscarTodosNamedNative", Factura.class);
+
+        return myQuery.getResultList();
+    }
 }

@@ -31,6 +31,12 @@ public interface VentaRepository {
     // Read all con Named Query
     public List<Venta> readAllNamed();
 
+    // Read by date con named native query
+    public Optional<Venta> readByDateNamedNative(String fecha);
+
+    // Read all con named native query
+    public List<Venta> readAllNamedNative();
+
     // Update
     public void update(Venta venta);
 

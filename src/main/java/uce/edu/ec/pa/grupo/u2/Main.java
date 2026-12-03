@@ -50,67 +50,68 @@ public class Main implements QuarkusApplication {
         @Override
         public int run(String... args) throws Exception {
 
-                // Named Query Pedido
+                // Named Native Query Pedido
                 System.out.println("\nPedido por numero");
-                Optional<Pedido> pedidoByNumberNamed = this.pedidoService.buscarPorNumeroNamed("001");
-                pedidoByNumberNamed.ifPresentOrElse(System.out::println,
+                Optional<Pedido> pedidoByNumberNamedNative = this.pedidoService.buscarPorNumeroNamedNative("001");
+                pedidoByNumberNamedNative.ifPresentOrElse(System.out::println,
                                 () -> System.out.println("Pedido no encontrado"));
 
                 System.out.println("\nPedido por producto");
-                Optional<Pedido> pedidoByProductNamed = this.pedidoService.buscarPorProductoNamed("Computadora");
-                pedidoByProductNamed.ifPresentOrElse(System.out::println,
+                Optional<Pedido> pedidoByProductNamedNative = this.pedidoService
+                                .buscarPorProductoNamedNative("Computadora");
+                pedidoByProductNamedNative.ifPresentOrElse(System.out::println,
                                 () -> System.out.println("Pedido no encontrado"));
 
-                // Named Query Cliente
+                // Named Native Query Cliente
                 System.out.println("\nCliente por nombre");
-                Optional<Cliente> clienteByNameNamed = this.clienteService.readByNameNamed("Carlos");
-                clienteByNameNamed.ifPresentOrElse(System.out::println,
+                Optional<Cliente> clienteByNameNamedNative = this.clienteService.readByNameNamedNative("Carlos");
+                clienteByNameNamedNative.ifPresentOrElse(System.out::println,
                                 () -> System.out.println("Cliente no encontrado"));
 
                 System.out.println("\nTodos los clientes");
-                List<Cliente> clientesNamed = this.clienteService.readAllNamed();
-                clientesNamed.forEach(System.out::println);
+                List<Cliente> clientesNamedNative = this.clienteService.readAllNamedNative();
+                clientesNamedNative.forEach(System.out::println);
 
-                // Named Query DetallePedido
+                // Named Native Query DetallePedido
                 System.out.println("\nDetalle por descripcion");
-                Optional<DetallePedido> detalleByDescriptionNamed = this.detallePedidoService
-                                .readByDescriptionNamed("Teclados");
-                detalleByDescriptionNamed.ifPresentOrElse(System.out::println,
+                Optional<DetallePedido> detalleByDescriptionNamedNative = this.detallePedidoService
+                                .readByDescriptionNamedNative("Teclados");
+                detalleByDescriptionNamedNative.ifPresentOrElse(System.out::println,
                                 () -> System.out.println("Detalle no encontrado"));
 
                 System.out.println("\nTodos los detalles");
-                List<DetallePedido> detallesNamed = this.detallePedidoService.readAllNamed();
-                detallesNamed.forEach(System.out::println);
+                List<DetallePedido> detallesNamedNative = this.detallePedidoService.readAllNamedNative();
+                detallesNamedNative.forEach(System.out::println);
 
-                // Named Query Factura
-                System.out.println("\nFactura por numero");
-                Optional<Factura> facturaByNumberNamed = this.facturaService.readByNumberNamed("FAC-001");
-                facturaByNumberNamed.ifPresentOrElse(System.out::println,
-                                () -> System.out.println("Factura no encontrada"));
-
-                System.out.println("\nTodas las facturas");
-                List<Factura> facturasNamed = this.facturaService.readAllNamed();
-                facturasNamed.forEach(System.out::println);
-
-                // Named Query Venta
-                System.out.println("\nVenta por fecha");
-                Optional<Venta> ventaByDateNamed = this.ventaService.readByDateNamed("2026-12-01");
-                ventaByDateNamed.ifPresentOrElse(System.out::println,
-                                () -> System.out.println("Venta no encontrada"));
-
-                System.out.println("\nTodas las ventas");
-                List<Venta> ventasNamed = this.ventaService.readAllNamed();
-                ventasNamed.forEach(System.out::println);
-
-                // Named Query Envio
+                // Named Native Query Envio
                 System.out.println("\nEnvio por codigo");
-                Optional<Envio> envioByCodigoNamed = this.envioService.readByCodigoNamed("ENV-001");
-                envioByCodigoNamed.ifPresentOrElse(System.out::println,
+                Optional<Envio> envioByCodigoNamedNative = this.envioService.readByCodigoNamedNative("ENV-001");
+                envioByCodigoNamedNative.ifPresentOrElse(System.out::println,
                                 () -> System.out.println("Envio no encontrado"));
 
                 System.out.println("\nTodos los envios");
-                List<Envio> enviosNamed = this.envioService.readAllNamed();
-                enviosNamed.forEach(System.out::println);
+                List<Envio> enviosNamedNative = this.envioService.readAllNamedNative();
+                enviosNamedNative.forEach(System.out::println);
+
+                // Named Native Query Factura
+                System.out.println("\nFactura por numero");
+                Optional<Factura> facturaByNumberNamedNative = this.facturaService.readByNumberNamedNative("FAC-001");
+                facturaByNumberNamedNative.ifPresentOrElse(System.out::println,
+                                () -> System.out.println("Factura no encontrada"));
+
+                System.out.println("\nTodas las facturas");
+                List<Factura> facturasNamedNative = this.facturaService.readAllNamedNative();
+                facturasNamedNative.forEach(System.out::println);
+
+                // Named Native Query Venta
+                System.out.println("\nVenta por fecha");
+                Optional<Venta> ventaByDateNamedNative = this.ventaService.readByDateNamedNative("2026-12-01");
+                ventaByDateNamedNative.ifPresentOrElse(System.out::println,
+                                () -> System.out.println("Venta no encontrada"));
+
+                System.out.println("\nTodas las ventas");
+                List<Venta> ventasNamedNative = this.ventaService.readAllNamedNative();
+                ventasNamedNative.forEach(System.out::println);
 
                 return 0;
         }

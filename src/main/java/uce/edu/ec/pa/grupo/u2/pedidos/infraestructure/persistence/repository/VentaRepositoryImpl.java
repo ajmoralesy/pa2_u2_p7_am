@@ -120,4 +120,29 @@ public class VentaRepositoryImpl implements VentaRepository {
         return miQuery.getResultList();
     }
 
+    // Read by date con named native query
+    @Override
+    public Optional<Venta> readByDateNamedNative(String fecha) {
+        TypedQuery<Venta> myQuery = this.entityManager.createNamedQuery(
+                "Venta.BuscarPorFechaNamedNative", Venta.class);
+
+        myQuery.setParameter("fecha", fecha);
+
+        Venta venta = null;
+        if (!myQuery.getResultList().isEmpty()) {
+            venta = myQuery.getResultList().get(0);
+        }
+
+        return Optional.ofNullable(venta);
+    }
+
+    // Read all con named native query
+    @Override
+    public List<Venta> readAllNamedNative() {
+        TypedQuery<Venta> myQuery = this.entityManager.createNamedQuery(
+                "Venta.BuscarTodosNamedNative", Venta.class);
+
+        return myQuery.getResultList();
+    }
+
 }

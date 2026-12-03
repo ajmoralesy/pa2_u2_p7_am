@@ -53,6 +53,16 @@ public class EnvioService {
         return this.envioRepository.readAllNamed();
     }
 
+    // Read by codigo con named native query
+    public Optional<Envio> readByCodigoNamedNative(String codigo) {
+        return this.envioRepository.readByCodigoNamedNative(codigo);
+    }
+
+    // Read all con named native query
+    public List<Envio> readAllNamedNative() {
+        return this.envioRepository.readAllNamedNative();
+    }
+
     public void actualizar(Envio envio) {
         this.envioRepository.update(envio);
     }

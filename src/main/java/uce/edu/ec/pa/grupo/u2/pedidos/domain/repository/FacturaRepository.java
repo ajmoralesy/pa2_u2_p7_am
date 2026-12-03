@@ -31,6 +31,12 @@ public interface FacturaRepository {
     // Read all con Named Query
     public List<Factura> readAllNamed();
 
+    // Read by number con named native query
+    public Optional<Factura> readByNumberNamedNative(String numero);
+
+    // Read all con named native query
+    public List<Factura> readAllNamedNative();
+
     // Update
     public void update(Factura factura);
 
