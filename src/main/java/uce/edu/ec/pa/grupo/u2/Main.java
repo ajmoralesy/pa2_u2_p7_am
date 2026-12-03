@@ -1,5 +1,6 @@
 package uce.edu.ec.pa.grupo.u2;
 
+import java.util.List;
 import java.util.Optional;
 
 import io.quarkus.runtime.Quarkus;
@@ -21,31 +22,11 @@ public class Main implements QuarkusApplication {
 
     @Override
     public int run(String... args) throws Exception {
-        /*
-         * Optional<Pedido> pedidoByNumberNamed =
-         * this.pedidoService.buscarPorNumeroNamed("001");
-         * pedidoByNumberNamed.ifPresentOrElse(
-         * System.out::println,
-         * () -> System.out.println("Pedido no encontrado"));
-         * ;
-         * 
-         * Optional<Pedido> pedidoByProductNamed =
-         * this.pedidoService.buscarPorProductoNamed("Mouse");
-         * pedidoByProductNamed.ifPresentOrElse(
-         * System.out::println,
-         * () -> System.out.println("Pedido no encontrado"));
-         * ;
-         */
-        Optional<Pedido> pedidoByNumberNamedNative = this.pedidoService.buscarPorNumeroNamedNative("001");
-        pedidoByNumberNamedNative.ifPresentOrElse(
-                System.out::println,
-                () -> System.out.println("Pedido no encontrado"));
-        System.out.println("=================================================");
-        Optional<Pedido> pedidoByProductNamedNative = this.pedidoService.buscarPorProductoNamedNative("Mouse");
-        pedidoByProductNamedNative.ifPresentOrElse(
-                System.out::println,
-                () -> System.out.println("Pedido no encontrado"));
+       // Optional<Pedido> pedidoByNumberCriteria = this.pedidoService.buscarPorNumeroCriteria("001");
+       //pedidoByNumberCriteria.ifPresentOrElse(System.out::println,() -> System.out.println("Pedido no encontrado"));
 
+       List<Pedido> pedidosFiltrados = this.pedidoService.buscarTodosFiltro("001", "Computadora", 10.0);
+       pedidosFiltrados.forEach(System.out::println);
         return 0;
     }
 }
