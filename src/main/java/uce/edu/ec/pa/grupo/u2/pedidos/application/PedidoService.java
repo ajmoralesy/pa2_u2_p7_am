@@ -8,6 +8,7 @@ import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.Pedido;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.repository.PedidoRepository;
+import uce.edu.ec.pa.grupo.u2.pedidos.infraestructure.interceptor.MedirTiempo;
 
 @ApplicationScoped
 @Transactional
@@ -48,6 +49,7 @@ public class PedidoService {
         return this.pedidoRepository.readByProductNamed(producto);
     }
 
+    @MedirTiempo 
     public Optional<Pedido> buscarPorNumeroNamedNative(String numero) {
         return this.pedidoRepository.readByNumberNamedNative(numero);
     }
@@ -63,6 +65,7 @@ public class PedidoService {
     public List<Pedido> buscarTodosFiltro(String numero, String producto, Double precioMinimo) {
         return this.pedidoRepository.readAllFiltro(numero, producto, precioMinimo);
     }
+
 
     public void actualizar(Pedido pedido) {
         this.pedidoRepository.update(pedido);
