@@ -1,5 +1,6 @@
 package uce.edu.ec.pa.grupo.u2.pedidos.infraestructure.interceptor;
 
+import jakarta.annotation.Priority;
 import jakarta.inject.Inject;
 import jakarta.interceptor.AroundInvoke;
 import jakarta.interceptor.Interceptor;
@@ -9,6 +10,7 @@ import uce.edu.ec.pa.grupo.u2.pedidos.domain.repository.AuditoriaRepository;
 
 @Interceptor
 @MedirTiempo
+@Priority(Interceptor.Priority.APPLICATION)
 public class MedirTiempoInterceptor {
 
     @Inject

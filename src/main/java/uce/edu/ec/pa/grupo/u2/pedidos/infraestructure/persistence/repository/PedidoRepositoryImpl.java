@@ -14,10 +14,12 @@ import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
+import jakarta.transaction.Transactional;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.Pedido;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.repository.PedidoRepository;
 
 @ApplicationScoped
+@Transactional
 public class PedidoRepositoryImpl implements PedidoRepository {
 
     @Inject

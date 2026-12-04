@@ -9,6 +9,7 @@ import io.quarkus.runtime.annotations.QuarkusMain;
 import jakarta.inject.Inject;
 import uce.edu.ec.pa.grupo.u2.pedidos.application.PedidoService;
 import uce.edu.ec.pa.grupo.u2.pedidos.domain.model.Pedido;
+import uce.edu.ec.pa.grupo.u2.pedidos.domain.repository.AuditoriaRepository;
 
 @QuarkusMain
 public class Main implements QuarkusApplication {
@@ -16,17 +17,20 @@ public class Main implements QuarkusApplication {
     @Inject
     private PedidoService pedidoService;
 
+    @Inject
+    private AuditoriaRepository auditoriaRepository;
+
     public static void main(String[] args) {
         Quarkus.run(Main.class, args);
     }
 
     @Override
     public int run(String... args) throws Exception {
-       // Optional<Pedido> pedidoByNumberCriteria = this.pedidoService.buscarPorNumeroCriteria("001");
-       //pedidoByNumberCriteria.ifPresentOrElse(System.out::println,() -> System.out.println("Pedido no encontrado"));
 
-       List<Pedido> pedidosFiltrados = this.pedidoService.buscarTodosFiltro("001", "Computadora", 10.0);
-       pedidosFiltrados.forEach(System.out::println);
+        Optional<Pedido> pedido = this.pedidoService.buscarPorNumeroNamedNative("001");
+
+        System.out.println(pedido);
+
         return 0;
     }
 }

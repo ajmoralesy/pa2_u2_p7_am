@@ -53,11 +53,11 @@ public class PedidoService {
     public Optional<Pedido> buscarPorNumeroNamedNative(String numero) {
         return this.pedidoRepository.readByNumberNamedNative(numero);
     }
-
+    @MedirTiempo
     public Optional<Pedido> buscarPorProductoNamedNative(String producto) {
         return this.pedidoRepository.readByProductNamedNative(producto);
     }
-
+    @MedirTiempo
     public Optional<Pedido> buscarPorNumeroCriteria(String numeroProducto) {
         return this.pedidoRepository.readByNumberCriteria(numeroProducto);
     }
